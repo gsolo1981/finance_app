@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance App - Análisis Avanzado</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header-section">
+            <h1>📊 Finance App</h1>
+            <p class="subtitle">Análisis avanzado con arquitectura limpia</p>
+        </header>
+
+        <!-- Controls -->
+        <section class="controls-section">
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="symbolInput">Símbolo:</label>
+                    <input type="text" id="symbolInput" placeholder="INTC" value="INTC">
+                </div>
+                
+                <div class="control-group">
+                    <label for="startDate">Fecha Inicio:</label>
+                    <input type="date" id="startDate">
+                </div>
+                
+                <div class="control-group">
+                    <label for="endDate">Fecha Fin:</label>
+                    <input type="date" id="endDate">
+                </div>
+                
+                <div class="control-group">
+                    <label for="sourceSelect">Fuente de Datos:</label>
+                    <select id="sourceSelect">
+                        <option value="compare">Comparar Todas</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="chartType">Tipo de Gráfico:</label>
+                    <select id="chartType">
+                        <option value="line">Líneas</option>
+                        <option value="candle">Velas</option>
+                        <option value="comparison">Comparación</option>
+                        <option value="both">Ambos</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <button id="fetchButton" class="btn btn-primary">
+                        🔍 Analizar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Keys Section (Collapsible) -->
+        <section class="api-keys-section">
+            <details>
+                <summary>⚙️ Configuración API Keys (Opcional)</summary>
+                <div class="api-keys-grid">
+                    <div class="control-group">
+                        <label for="alpha_vantageApiKey">Alpha Vantage:</label>
+                        <input type="password" id="alpha_vantageApiKey" placeholder="Tu API key">
+                    </div>
+                    <div class="control-group">
+                        <label for="fmpApiKey">Financial Modeling Prep:</label>
+                        <input type="password" id="fmpApiKey" placeholder="Tu API key">
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Status -->
+        <section class="status-section">
+            <div id="status" class="status idle">Aplicación lista</div>
+        </section>
+
+        <!-- Charts Container -->
+        <section class="charts-section">
+            <div id="chartsContainer" class="charts-container">
+                <!-- Los gráficos se generarán dinámicamente aquí -->
+            </div>
+        </section>
+
+        <!-- Summary Container -->
+        <section class="summary-section">
+            <div id="summaryContainer" class="summary-container">
+                <!-- Los resúmenes se generarán dinámicamente aquí -->
+            </div>
+        </section>
+
+        <!-- Analysis Container -->
+        <section class="analysis-section" style="display: none;">
+            <h2>📈 Análisis Detallado</h2>
+            <div id="analysisContainer" class="analysis-container">
+                <!-- El análisis detallado se generará aquí -->
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
